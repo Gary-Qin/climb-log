@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Climb Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="phone">
+      <!-- List screen -->
+      <section id="list-screen">
+        <header class="topbar">
+          <h1>Climb Log</h1>
+        </header>
+        <div class="content">
+          <div class="toolbar">
+            <label for="sort">Sort by date</label>
+            <select id="sort">
+              <option value="desc">Newest first</option>
+              <option value="asc">Oldest first</option>
+            </select>
+          </div>
+          <div id="grid" class="grid"></div>
+        </div>
+      </section>
+
+      <!-- Log Info screen -->
+      <section id="form-screen" hidden>
+        <header class="topbar">
+          <button id="back" class="back" aria-label="Back">
+            <img src="icons/chevron-left.svg" alt="" />
+          </button>
+          <h1>Log Info</h1>
+        </header>
+        <form id="form" class="content form">
+          <div class="photo-slot" aria-hidden="true">
+            <img src="icons/camera.svg" alt="" />
+            <span>Upload or take photo</span>
+          </div>
+
+          <div class="field">
+            <label for="name" class="label">Route</label>
+            <input
+              id="name"
+              placeholder="e.g. Yellow V5 - Comp Wall"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="location" class="label">Location</label>
+            <input id="location" placeholder="Gym name" />
+          </div>
+
+          <div class="field">
+            <label for="date" class="label">Session date</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="attempts-row">
+            <div class="field">
+              <span class="label">Total attempts</span>
+              <div class="stepper">
+                <button
+                  type="button"
+                  id="minus"
+                  class="step"
+                  aria-label="Decrease attempts"
+                >
+                  -
+                </button>
+                <span id="attempts" class="count">0</span>
+                <button
+                  type="button"
+                  id="plus"
+                  class="step"
+                  aria-label="Increase attempts"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <label class="sent"
+              >Sent
+              <input type="checkbox" id="sent" class="switch" role="switch" />
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="notes" class="label">Notes</label>
+            <textarea id="notes" rows="5"></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="delete" class="btn btn-danger">
+              Delete
+            </button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
