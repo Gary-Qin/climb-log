@@ -14,5 +14,3 @@ Then either:
 
 - **Open the file:** double-click `index.html` to open it in your browser.
 - **Use a local server:** run `python -m http.server 8000` in the folder, then go to http://localhost:8000.
-
-No install or build step is needed. Logs are kept in memory, so they reset when the page reloads.
