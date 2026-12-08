@@ -29,6 +29,7 @@ const CAMERA_IMG = '<img src="icons/camera.svg" alt="">';
 
 let editing = null; // the current log being edited
 let attempts = 0;
+let photo = null;
 
 const byId = (id) => document.getElementById(id);
 const listScreen = byId("list-screen");
@@ -61,7 +62,7 @@ function renderList() {
     const card = document.createElement("button");
     card.className = "card";
     card.innerHTML = `
-      <div class="thumb">${CAMERA_IMG}</div>
+      <div class="thumb">${log.photo ? `<img class="thumb-photo" src="${log.photo}" alt="">` : CAMERA_IMG}</div>
       <div class="card-body">
         <div class="card-title"></div>
         <div class="card-meta loc"></div>
@@ -92,6 +93,7 @@ function renderList() {
 function openForm(log) {
   editing = log;
   const data = log || {
+    photo: null,
     name: "",
     location: "",
     date: today(),
@@ -100,6 +102,8 @@ function openForm(log) {
     notes: "",
   };
 
+  showPhoto(data.photo);
+  byId("photo").value = "";
   byId("name").value = data.name;
   byId("location").value = data.location;
   byId("date").value = data.date;
@@ -111,6 +115,13 @@ function openForm(log) {
 
   listScreen.hidden = true;
   formScreen.hidden = false;
+}
+
+function showPhoto(src) {
+  photo = src || null;
+  byId("photo-preview").src = photo || "";
+  byId("photo-preview").hidden = !photo;
+  byId("photo-prompt").hidden = !!photo;
 }
 
 function showList() {
@@ -126,6 +137,11 @@ byId("minus").onclick = () => {
   if (attempts > 0) byId("attempts").textContent = --attempts;
 };
 byId("back").onclick = showList;
+
+byId("photo").onchange = (e) => {
+  const file = e.target.files[0];
+  if (file) showPhoto(URL.createObjectURL(file));
+};
 byId("sort").onchange = renderList;
 
 byId("delete").onclick = () => {
@@ -137,6 +153,7 @@ byId("delete").onclick = () => {
 byId("form").onsubmit = (e) => {
   e.preventDefault();
   const data = {
+    photo,
     name: byId("name").value.trim(),
     location: byId("location").value.trim(),
     date: byId("date").value,

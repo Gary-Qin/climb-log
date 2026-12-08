@@ -40,10 +40,19 @@
           <h1>Log Info</h1>
         </header>
         <form id="form" class="content form">
-          <div class="photo-slot" aria-hidden="true">
-            <img src="icons/camera.svg" alt="" />
-            <span>Upload or take photo</span>
-          </div>
+          <label class="photo-slot">
+            <input type="file" id="photo" accept="image/*" hidden />
+            <span id="photo-prompt" class="photo-prompt">
+              <img src="icons/camera.svg" alt="" />
+              Upload or take photo
+            </span>
+            <img
+              id="photo-preview"
+              class="photo-preview"
+              alt="Route photo"
+              hidden
+            />
+          </label>
 
           <div class="field">
             <label for="name" class="label">Route</label>
